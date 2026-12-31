@@ -20,6 +20,17 @@
   <img alt="PRs welcome" src="https://img.shields.io/badge/PRs-welcome-14b8a6.svg">
 </p>
 
+<p align="center">
+  <a href="#-quick-start">Quick start</a> ·
+  <a href="#-connect-github-git--gh">Connect GitHub</a> ·
+  <a href="#-what-it-is">What it is</a> ·
+  <a href="#-the-default-team">Default team</a> ·
+  <a href="#-use-obsidian-keep-the-control">Obsidian</a> ·
+  <a href="#-runtimes">Runtimes</a> ·
+  <a href="#-how-it-is-built">How it is built</a> ·
+  <a href="#-license">License</a>
+</p>
+
 ---
 
 ## 🚀 Quick start
@@ -60,6 +71,22 @@ The shared brain, on disk, in your repo:
 | 🤖 `agents/` | Who each bot is, what it may and may not do, and the skills they share |
 
 `raw/` and `wiki/` follow [Andrej Karpathy's LLM wiki pattern](https://x.com/karpathy/status/2039805659525644595): immutable sources go in, an LLM compiles them into a linked wiki with an index and a log, and nothing gets retrieved by vector search. Here the compile step needs your yes, the wiki has its own `_master-index.md`, and any bot on the team can consult it on demand: open the index, read only the articles the task needs, cite them. No bot loads the whole wiki into context.
+
+How the team works together:
+
+```mermaid
+flowchart LR
+    U(["You"]) -->|"ask"| C["Chief of staff"]
+    C -->|"delegates, passes paths"| S["Specialist agents"]
+    S -->|"write results"| V[("Shared brain<br/>user/ projects/ raw/ wiki/ agents/")]
+    C -->|"closes tasks into"| V
+    A["Assistant"] -->|"reads open tasks"| V
+    A -->|"daily brief, weekly report"| C
+    L["Librarian"] -->|"indexes and audits"| V
+    V -->|"git push"| G["Your private GitHub repo"]
+    G -->|"Obsidian Git pull"| O(["You, in Obsidian"])
+    C -->|"answers"| U
+```
 
 One file, **`AGENTS.md`**, is the manual every bot reads before working. It says who writes where (the walls), how to read without wasting tokens, and what never happens: no invented sources, no secrets on disk, no email sent without your yes.
 
